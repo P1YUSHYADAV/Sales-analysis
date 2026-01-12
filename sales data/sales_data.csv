@@ -1,0 +1,9 @@
+order_id,customer_id,order_date,category,price,quantity,region
+1001,C01,2023-01-05,Electronics,15000,1,North
+1002,C02,2023-01-06,Clothing,1200,3,South
+1003,C01,2023-01-10,Electronics,15000,1,North
+1004,C03,2023-02-01,Grocery,500,5,East
+1005,C04,2023-02-10,Clothing,1800,2,West
+1006,C02,2023-02-18,Electronics,22000,1,South
+1007,C05,2023-03-02,Grocery,300,10,North
+1008,C03,2023-03-05,Electronics,12000,1,East

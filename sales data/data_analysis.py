@@ -1,0 +1,30 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+df = pd.read_csv(r"C:\Users\ASUS\Desktop\#codes\sales_data.csv")
+print("Shape:", df.shape)
+print("\nData Types:\n", df.dtypes)
+print("\nMissing Values:\n", df.isnull().sum())
+df["order_date"] = pd.to_datetime(df["order_date"])
+df["total_amount"] = df["price"] * df["quantity"]
+df["order_month"] = df["order_date"].dt.month
+total_revenue = df["total_amount"].sum()
+average_order_value = df["total_amount"].mean()
+print("\nTotal Revenue:", total_revenue)
+print("Average Order Value:", average_order_value)
+monthly_revenue = df.groupby("order_month")["total_amount"].sum()
+category_revenue = df.groupby("category")["total_amount"].sum()
+print("\nMonthly Revenue:\n", monthly_revenue)
+print("\nCategory Revenue:\n", category_revenue)
+plt.figure(figsize=(8, 6))
+plt.bar(monthly_revenue.index, monthly_revenue.values)
+plt.xlabel("Month")
+plt.ylabel("Total Revenue")
+plt.title("Monthly Revenue Trend")
+plt.show()
+plt.figure(figsize=(8, 6))
+plt.bar(category_revenue.index, category_revenue.values)
+plt.xlabel("Category")
+plt.ylabel("Total Revenue")
+plt.title("Revenue by Category")
+plt.show()
